@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.message.v1.ClientSendMessageEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -49,10 +50,10 @@ public class DidYouMentionMeClient implements ClientModInitializer {
                     ? Identifier.parse(config.sound)
                     : Identifier.fromNamespaceAndPath("minecraft", config.sound);
 
-            Optional<SoundEvent> soundOpt = BuiltInRegistries.SOUND_EVENT.getOptional(soundId);
+            Optional<Holder.Reference<SoundEvent>> soundOpt = BuiltInRegistries.SOUND_EVENT.get(soundId);
             if (soundOpt.isEmpty()) return;
 
-            SoundEvent soundEvent = soundOpt.get();
+            Holder<SoundEvent> soundEvent = soundOpt.get();
             float volume = config.volume / 100f;
 
             client.getSoundManager().play(SimpleSoundInstance.forUI(soundEvent, 1.0f, volume));
